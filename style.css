@@ -1,0 +1,313 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #333;
+    overflow: hidden;
+    /* Prevent body scroll, handle in containers */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Layout */
+.app-container {
+    display: grid;
+    grid-template-rows: 80px 1fr;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Header */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    background-color: #fff;
+    z-index: 100;
+    border-bottom: 1px solid #eee;
+}
+
+.logo h1 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.top-nav ul {
+    display: flex;
+    gap: 30px;
+}
+
+.top-nav a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #666;
+    transition: color 0.3s;
+}
+
+.top-nav a:hover,
+.top-nav a.active {
+    color: #000;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Content Area */
+.content-area {
+    position: relative;
+    /* Context for absolute positioning */
+    height: calc(100vh - 80px);
+    overflow: hidden;
+}
+
+/* Scroll Container (Main Content) */
+.scroll-container {
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    height: 100%;
+    scroll-snap-type: y mandatory;
+}
+
+/* Project Items */
+.project-item {
+    height: 100%;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 80px;
+    scroll-snap-align: start;
+    position: relative;
+    overflow: hidden;
+    /* Keep animations contained */
+}
+
+.project-info {
+    flex: 1;
+    max-width: 500px;
+    z-index: 2;
+}
+
+.project-count {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 10px;
+    opacity: 0.7;
+}
+
+.project-category {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.project-title {
+    font-size: 64px;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    font-weight: 300;
+    transition: transform 0.5s ease;
+    /* Smooth transition for hover */
+}
+
+.project-desc {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+.view-project-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 1px solid currentColor;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s;
+}
+
+.view-project-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.project-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-image {
+    max-width: 400px;
+    max-height: 500px;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.2));
+    transition: transform 0.5s ease;
+    /* Smooth transition for hover */
+}
+
+/* Hover Animations */
+.project-item:hover .product-image {
+    transform: scale(1.1);
+}
+
+.project-item:hover .project-title {
+    transform: scale(1.05) translateX(10px);
+}
+
+/* Sidebar (Transparent Overlay) */
+.right-sidebar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 250px;
+    background-color: transparent;
+    padding: 40px;
+    border: none;
+    display: flex;
+    align-items: center;
+    z-index: 10;
+    pointer-events: none;
+    /* Allow clicks to pass through empty areas */
+}
+
+.services-list {
+    width: 100%;
+    text-align: right;
+    pointer-events: auto;
+    /* Re-enable clicks for links */
+}
+
+.services-list li {
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.services-list li:hover {
+    color: #fff;
+}
+
+/* WhatsApp Float */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #25D366;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+.whatsapp-float img {
+    width: 35px;
+    height: 35px;
+}
+
+/* --- Product Specific Colors --- */
+
+/* Project 1: ABC Malt (Warm Beige/Brown) */
+#project-1 {
+    background-color: #F5E6D3;
+    /* Light Beige */
+    color: #5D4037;
+    /* Dark Brown */
+}
+
+#project-1 .product-image {
+    mix-blend-mode: multiply;
+    /* Blend with background */
+}
+
+/* Project 2: Mountain Bloom (Lavender/Purple) */
+#project-2 {
+    background-color: #F3E5F5;
+    /* Lavender */
+    color: #4A148C;
+    /* Dark Purple */
+}
+
+/* Project 3: Nalamudan Ghee (Pink) */
+#project-3 {
+    background-color: #F8BBD0;
+    /* Pink */
+    color: #880E4F;
+    /* Dark Pink/Red */
+}
+
+/* Project 4: Beetroot Malt (Rich Red/Purple) */
+#project-4 {
+    background-color: #FCE4EC;
+    /* Light Pink */
+    color: #880E4F;
+    /* Dark Red/Purple */
+}
+
+/* Project 5: Garam Masala (Spicy Orange/Rust) */
+#project-5 {
+    background-color: #FBE9E7;
+    /* Light Orange */
+    color: #BF360C;
+    /* Dark Rust */
+}
+
+#project-5 .product-image {
+    mix-blend-mode: multiply;
+    /* Blend with background */
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .right-sidebar {
+        display: none;
+    }
+
+    .project-item {
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .project-visual {
+        margin-bottom: 40px;
+    }
+
+    .project-title {
+        font-size: 40px;
+    }
+}
